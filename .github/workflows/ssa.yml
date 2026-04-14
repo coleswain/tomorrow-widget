@@ -1,0 +1,12 @@
+name: SHIP/SHOW/ASK
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize]
+
+jobs:
+  ssa-workflow:
+    uses: climacell/cicd-shared-libraries/.github/workflows/ssa-pr-title-workflow.yml@master
+    secrets:
+      SLACK_TOKEN: ${{ secrets.SLACK_TOKEN }}
+      ORG_AUTH_TOKEN: ${{ secrets.ORG_AUTH_TOKEN }}

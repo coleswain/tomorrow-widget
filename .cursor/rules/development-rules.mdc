@@ -1,0 +1,106 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+
+# Development Guidelines
+
+* ALWAYS use `sass` for styling.
+* For map components, ALWAYS use `mapbox-gl` package. The access token is available via `sdk.host.getMapboxAccessToken()`.
+* For locations and places search, details and autocomplete, and geocoding, ALWAYS use Google maps API. The API Key is available via `sdk.host.getGoogleMapsApiKey()`.
+
+
+## Tomorrow.io API
+* ALWAYS use Tomorrow.io API for weather data.
+* For other APIs, use the discovery tool `search_apis` in the `mcp-widgets-dev` MCP to find available Tomorrow.io endpoints.
+* The access token is available via `sdk.host.getAccessToken()`. Add it as the `jwt` query string param for all Tomorrow.io API calls.
+* All Tomorrow.io API calls MUST use `https://api.tomorrow.io` as the base URL. Never use relative paths (e.g., `/v4/timelines`) as they will resolve to the wrong domain.
+
+
+## Widgets Capabilities
+
+Widgets receive props from the host platform. To discover and understand available capabilities, use the `mcp-widgets-dev` MCP tools:
+* `list_host_capabilities`: Lists all available host capabilities
+* `get_host_capability`: Gets detailed documentation for a specific capability
+
+
+## UI Components
+
+### Primary Rule
+`@climacell/ui-core` is our company's branded component library and the **primary source** for all UI components. It implements our design system out of the box.
+
+### MANDATORY: Check ui-core First (Every Time)
+Before implementing ANY UI element (buttons, dropdowns, inputs, tooltips, text, tags, tables, etc.):
+1. Read `node_modules/@climacell/ui-core/README.md`
+2. Check if ui-core provides the component type you need
+3. Use ui-core if available - do not look elsewhere
+
+### Using ui-core
+* Import components from `@climacell/ui-core`
+* Customize using the component's documented props
+* For component documentation, see individual README files linked in the main README
+
+### When MUI is Permitted (should be avoided)
+* ONLY when ui-core genuinely lacks the component type (verified by reading README)
+* MUST apply all styling guidelines from `styling-*-rules.mdc` files
+* Style with custom classes, never MUI's default styling
+
+### Violations
+* Using MUI when ui-core has an equivalent component type
+* Implementing custom components for standard UI primitives without checking ui-core
+* Assuming ui-core lacks something without reading the README
+
+
+## SDK
+
+* Use `@climacell/widget-sdk` for widget development. It provides access to the host environment, including methods for accessing the host's access tokens and other utilities. Lifecycle functionality  is also provided by the SDK.
+* Accessing the SDK should be done via the `sdk` object, by `import sdk from "@climacell/widgets-sdk"`
+* External props from the host app are passed to the widget via sdk.lifecycle.onRender and forwarded to <App>.
+* To use them, declare the relevant prop in <App> as optional (e.g. function App({ location }) { ... }).
+
+
+## Widget Settings
+
+Widgets can define optional settings that allow users to configure the widget behavior. These settings are rendered as a settings panel in the host platform.
+
+### Configuration
+* Settings are defined in the `widget.config.json` file
+* The settings schema is strict and must follow the required format
+
+### Schema Documentation
+The settings schema and full documentation are available via the `mcp-widgets-dev` MCP:
+* Use `list_host_capabilities` to discover available setting types
+* Use `get_host_capability` to get detailed documentation for specific setting capabilities
+
+### Agent Workflow
+When a user requests widget settings functionality:
+1. Use MCP tools to understand the available settings schema and options
+2. Ask follow-up questions to clarify the user's specific requirements
+3. Implement settings according to the strict schema format
+
+
+## Widgets Toolkit
+
+* The `@climacell/widgets-toolkit` is a helper package containing reusable utilities for common widget functionality.
+* When building features that are generic and likely needed across multiple widgets, check this package first—it may already have a pre-built implementation (e.g., location data fetching, state management helpers, development tools).
+* For available features, usage examples, and API documentation, refer to the **Features** section in: `node_modules/@climacell/widgets-toolkit/README.md`
+
+
+## Restrictions
+
+* NEVER modify [index.jsx](mdc:src/index.jsx) no matter what.
+* NEVER change existing scripts in the /scripts folder, or create new ones.
+
+
+## Troubleshooting
+
+* When debugging issues, ALWAYS check the browser console for errors and logs using the browser tools (`browser_snapshot`, `browser_console_messages`, `browser_network_requests`, etc). Avoid asking the user for logs - retrieve them yourself.
+* ALWAYS clean up after troubleshooting
+
+## Local development
+
+Use `dev-host.config.js` for a realistic host during local work:
+- keys, such as MAPBOX_TOKEN should be set in `dev-host.config.js` under `DEV_CONFIG.host.tokens`, some tokens are already available.
+- Adjust `DEV_CONFIG.availableProps` or select a `DEV_CONFIG.testScenarios` preset to emulate host-passed props.
+- Keep production code reading tokens via `sdk.host.*`; the dev host only supplies local values.

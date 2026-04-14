@@ -1,0 +1,71 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+
+# Styling Rules: General Guidelines
+
+## Important: Use `@climacell/ui-core` Components First
+
+Before writing custom styles for UI elements, check if `@climacell/ui-core` provides the component. ui-core components are pre-styled according to these guidelines. Only write custom styles when:
+1. Customizing ui-core components via their props isn't sufficient
+2. Using MUI as a fallback (rare - only when ui-core lacks the component type)
+
+## General Rules
+
+- ALWAYS use `sass` for styling.
+- ALWAYS use variables from `@climacell/client-styles` module for styling.
+- ALWAYS use `@use` and not `@import` for referencing sass files.
+- Unless specified otherwise, all the variables noted here are already found in the libraries listed under Styling Guidelines.
+- Apply styles only for React components.
+- If you MUST use Material UI components (only when ui-core lacks the equivalent), override Material UI's classes such as `MuiPaper-root`, `MuiPaper-elevation` background-color and color using the `#widget-root` wrapper for selector specificity, so they don't interfere with the design guidelines. NEVER use `:global` selectors — this is enforced by the linter.
+
+## Restrictions
+- NEVER use `@import` for referencing sass files.
+- NEVER apply any style for elements that are part of the index.html code, leave it as-is.
+- NEVER use MUI's colors, box-shadows, `--paper-shadow`, `--paper-overlay`, etc.. in your code.
+- NEVER use MUI's own classes for styling, always use custom classes for styling MUI components.
+- NEVER use classes such as `MuiPaper-root`, `MuiPaper-elevation`, etc..
+- NEVER add borders or border-radius to `MuiPaper-root`
+- NEVER create styles based on classes starting with `Mui` or `css-`.
+- NEVER use inline styles.
+
+## Layout
+- Use `@climacell/ui-core` stack components such as `RowStack`, `ColumnStack`, etc. for layout.
+- Use `box-sizing: border-box;`
+- Create your own spacing variables, make sure they're saved on the `:root`
+- ALWAYS generate responsive designs.
+- Use `flex` and `grid` for layouts.
+- Use `gap: 8px` as a default gap in any flex or grid layout (horizontally and vertically), and use increments of `4px` for bigger gaps. Use `gap: 4px` for smaller elements such as gaps between multiple text elements in the same row.
+- Use padding in cards, popups, list items, etc..
+- All elements - such as List items, grid items, flex layouts, buttons. etc.. - should have spacings and gaps between them. The only exception are rows in a table.
+- Containers, cards and sections: Not every section in the app should be inside a card or surrounded by a border from all sides, do it only when there's many containers in the same section. Try to separate sections with spacing or just a `border-top`.
+- Use fixed height list items, and fixed height cards.
+- Try to make use of the screen's width such as using 2 columns instead of 1 - but don't congest the UI with too many elements. If there are 2 columns, always make one of them bigger than the other to form a better hierarchy.
+- Use a 4 column grid (or more) for better layouts
+- Bulleted lists should be aligned left
+- Try to create the app using 100% height of the viewport
+- If you have multiple `p` or `span` elements in the same line, add `4px` spacing between them so they won't be too close to each other.
+
+### Border Radius
+- for border-radius, ALWAYS use one of the existing `--border-radius-*` CSS variables from `@climacell/client-styles`.
+
+## Typography
+- ALWAYS use `@climacell/ui-core` typography components and styles.
+- ALWAYS customize the typography, texts, fonts, sizes, weights, colors, etc.. by using `@climacell/ui-core` typography components props.
+- Do NOT customize typography by writing custom CSS styles for typography components.
+- Do NOT use any other typography libraries like Metrial UI typography, or custom typography styles.
+
+## Interactions
+### Clicking Elements
+If a list item or card have buttons on it (1 Primary button and 1 Secondary action), you can click anywhere on the item to trigger the Primary action.
+
+### Hover States
+- Only clickable elements should have hover states.
+- NEVER place a hover state on an element that is not clickable. This includes elements that are not interactive, such as text or icons.
+- If buttons are being shown only on hover, do not make them change the page/container's layout when hovered. This is important when hovering on elements that are not buttons, such as cards, list items, etc..
+- If an element has a hover state with buttons appearing only on hover, they can be shown on top of the element, and not change the layout of the element when hovered.
+- NEVER use `accent` colors as a hover state unless it's a Primary button (e.g., a list item with `content-1` text color shouldn't change to `accent` on hover).
+- NEVER use transform `scale` on hover.
+- Hovering on an element shouldn't add a scrollbar to the parent element (e.g., elements that are being added on hover suddenly change the element's width or height which creates an overflow).

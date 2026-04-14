@@ -1,0 +1,37 @@
+{
+  "name": "platform-widget-template",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "lint": "stylelint 'src/**/*.{css,scss}'",
+    "deploy": "widgets-deploy",
+    "preinstall": "bash scripts/preinstall.sh",
+    "test-access": "bash scripts/test_access.sh"
+  },
+  "dependencies": {
+    "@climacell/client-icons": "^2.1.83",
+    "@climacell/client-styles": "^5.2.1",
+    "@climacell/ui-core": "^1.5.14",
+    "@climacell/widgets-sdk": "^1.1.3",
+    "@climacell/widgets-toolkit": "^1.0.22",
+    "@emotion/react": "~11.14.0",
+    "@emotion/styled": "~11.14.0",
+    "@mui/material": "~5.16.14",
+    "@mui/styles": "~5.16.14",
+    "normalize.css": "~8.0.1",
+    "react": "~18.3.1",
+    "react-dom": "~18.3.1"
+  },
+  "devDependencies": {
+    "@climacell/widgets-deploy": "^2.0.0",
+    "@vitejs/plugin-react": "~5.0.4",
+    "sass": "~1.93.2",
+    "stylelint": "^17.3.0",
+    "stylelint-config-standard-scss": "^17.0.0",
+    "vite": "~7.1.12",
+    "vite-plugin-svgr": "~4.5.0"
+  }
+}

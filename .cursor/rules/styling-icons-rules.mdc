@@ -1,0 +1,55 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+
+# Styling Rules: Icons Guidelines
+
+For icons use `@climacell/client-icons`, by importing the svg icons default export from the package, and then rendering it as a component. For example:
+```javascript
+import Icon from '@climacell/client-icons/core/apps.svg';
+const YourComponent = () => {
+  return (
+    <div>
+      <Icon />
+    </div>
+  );
+};
+```
+
+## How to Use the Correct Icon
+- ALWAYS use the `@climacell/client-icons` repo to find the correct icon.
+- ALWAYS use a find function to find the correct icon. You can try and index all the icons in the `@climacell/client-icons` repo, and then search for the one you need.
+- NEVER use an icon unless before you checked there's an icon with that name in the `@climacell/client-icons` repo. This prevents errors in deployment.
+
+## Icons Library Structure
+This is the structure of the `@climacell/client-icons` repo. and its folders:
+- **`core` folder** - used for core UI icons. e.g., `trash` for deleting, `plus` for adding, etc..
+- **`layers` folder** - used for weather layers or anything weather-related. e.g.,`temp` for temperature, `precip` for Precipitation, `wind` for Wind, etc..
+- **`brand` folder** - all our company logos, in both full logo and icon variants.
+- **`directions` folder** - it's an arrow icon that is usually used to show wind direction, so the icon is pointing up but it's being rotated in the code.
+- **`weather` folder** - used for weather icons. e.g., `snow`, `mostly_clear_day`, `partly_cloudy_night`, etc..
+
+## Icon Sizes
+`icon-size-...` is used for UI icons.
+- ALWAYS Use `default` as the default icon size for all icons.
+- We also have `xsmall`, `small`, `large`, `xlarge`. Use them only when asked to make icons bigger or smaller.
+- NEVER use width/height attributes on the icon, always use the `icon-size-...` variables.
+- NEVER create your own size variables in `:root`, these variables already come with the stylesheet.
+
+## Icon Coloring
+- ALWAYS color them with a `fill` attribute using `content-#` colors, otherwise they will be black and not fit the app's theme.
+- NEVER `bg-#` colors for icons
+- NEVER `content-inverse` colors for icons
+
+## Weather Icons
+For icons use `@climacell/client-icons/weather`.
+These icons are used to show weathercodes from Tomorrow.io's API
+- ALWAYS show the weathercode with the suitable icon from this repo
+- ALWAYS use `icon-size-large` for the weather icons
+- NEVER show the weathercode as a text/number/enum in the UI
+- NEVER change their coloring, do not used a filter on them, just use them as is
+- NEVER use the icons as `background-image`
+- NEVER create your own set of custom SVG components
+- If you fail to use weathercodes from this library, resort to showing emojis instead

@@ -1,0 +1,72 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+
+# Styling Rules: Mapbox Guidelines
+
+### **Default Map Style - Light map:**
+Use this the light map as our default style URL: `mapbox://styles/climacell/ckzb63jqc000714olm0nd0lts`
+The map shouldn't follow the app's theme, and it should always be the same regardless of the app's theme.
+
+If specified otherwise, we also have these 2 styles:
+- **Dark map:** `mapbox://styles/climacell/cjx91l1u41my01dl71kd3w261`
+- **Satellite map:** `mapbox://styles/climacell/cjx91mesn0xj01co8wbatysn0`
+
+### Mapbox Size
+ALWAYS define a size for the map instance.
+Not giving a size to the map will make it have width and height of 0px and it won't be visible.
+
+### Mapbox Styling Overrides
+- NEVER override Mapbox's default classes or any of the classes that are prefixed with `mapboxgl-` or `mapbox-`
+- Change `.mapboxgl-popup-content` background-color to `bg-1` and add `border: none;`
+- Change `.mapboxgl-popup-close-button` color to `content-2` and `content-1` on hover
+- Change `.mapboxgl-popup-anchor-bottom` - change `border-top-color` to `bg-1`
+- Change `.mapboxgl-popup-anchor-top` - change `border-bottom-color` to `bg-1`
+- NEVER change ` .mapboxgl-popup-tip`'s border-color unless it comes with another class such as `.mapboxgl-popup-anchor-top` or `.mapboxgl-popup-anchor-bottom`
+- NEVER override `.mapboxgl-popup-content`'s other properties, such as `border-radius`, `box-shadow`, etc.
+- NEVER override `.mapboxgl-ctrl-group`, `.mapboxgl-ctrl-zoom-in`, `.mapboxgl-ctrl-zoom-out` or any other class that are prefixed with `mapboxgl-ctrl-`, leave Mapbox's styling as is
+- NEVER override `.mapboxgl-ctrl-attrib`, `.mapboxgl-ctrl-attrib-inner` or any other class that are prefixed with `mapboxgl-ctrl-attrib`, leave Mapbox's styling as is
+- Create your own Mapbox popups with our `bg-1` background-color as baseline, and as the anchor tips.
+- ALWAYS override Mapbox's font-family to `--font-brand`
+
+### Mapbox Popups and Tooltips
+- Should appear in an offset to the top, in order to not hide the point they're pointing at.
+- Change `.mapboxgl-popup-content` padding to `8px` or more
+- NEVER show multiple popups simultaneously. The only exception is if there's a presistent popup that is always open, such as the one that shows the current location and there's another popup that is opened on hover.
+
+## Mapbox Icons
+We have assets uploaded to Mapbox Studio, and we can use them as markers/icons/symbols on the map.
+- Use them as a `symbol` layer using `icon-image` as their assets are already in Mapbox Studio.
+- NEVER use them as a background-image, as an external URL or PNG.
+
+**Example:**
+```javascript
+map.addLayer({
+	'id': 'points',
+	'type': 'symbol',
+	'source': 'point', // reference the data source
+	'layout': {
+	    'icon-image': 'pin-selected', // reference the image
+	}
+});
+```
+
+### Default Icon
+- Use `pin-selected` for the selected pin
+
+### Severity Icons
+- Use `point-monitor-clear-selected` for the selected pin with clear weather / `point-monitor-clear` for non-selected pin
+- Use `point-monitor-#-selected` for the selected pin with severity colors / `point-monitor-#` for non-selected pin
+
+### Lightning Icons
+`c2c` (Cloud to Cloud) and `c2g` (Cloud to Ground) are the two types of lightning markers.
+- Use `lightning-c2g-30sec` and `lightning-c2c-30sec` for lightning strikes in the past 30 seconds
+- Use `lightning-c2g-10min` and `lightning-c2c-10min` for lightning strikes in the past 10 minutes
+- Use `lightning-c2g-20min` and `lightning-c2c-20min` for lightning strikes in the past 20 minutes
+- Use `lightning-c2g-30min` and `lightning-c2c-30min` for lightning strikes in the past 30 minutes
+
+### Moving Icon
+We have dynamic assets that can move on the map, such as trucks, planes, ships, etc..
+- Use `truck` for a moving marker and rotate it according to the direction it's moving

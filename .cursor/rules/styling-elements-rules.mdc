@@ -1,0 +1,36 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+
+# Styling Rules: Elements Guidelines
+
+## Important: Use `@climacell/ui-core` Components First
+
+**PREREQUISITE:** Before implementing ANY form element, you MUST check `node_modules/@climacell/ui-core/README.md` for available components. ui-core provides pre-styled components (Button, SingleSelect, ToggleButtons, Tag, etc.) that already follow these design specs.
+
+These styling rules describe our design system. Use them to:
+1. Understand how ui-core components are designed
+2. Style MUI components ONLY when ui-core lacks the component type (rare)
+
+## Common Form Elements Attributes
+- Form elements include - buttons, inputs, dropdowns, toggles, etc.. - they should behave and appear consistently.
+- If you MUST use Material UI (only after confirming ui-core lacks the component), override styles with custom classes.
+
+### Input and Text Fields
+Text inside fields should be centered vertically.
+If there's a label for the field, put it above the input.
+**Default state:** `bg-3` is used as a background-color, text should be `content-1`, icon fill should be `content-2`, `border: 1px solid transparent`.
+**Hover state:** `bg-4`, text should stay `content-1`, icon fill should change to `content-1`, border should stay as the default state.
+**Focus state:** change border to `1px solid var(--accent)` when focused.
+**Transition:** When an input is focused, there should be a transition of the border and box-shadow.
+
+### Search Results, List Items in Dropdowns and Autocomplete
+- List items' icons - use an appropriate icon from the `@climacell/client-icons` repo for any type of results (e.g., locations can use `locations` icon, etc..)
+- Text shouldn't break into rows, it should be in 1 row and should be ellipsed if it doesn't fit.
+- If the text is too long, you can resize the width of the container to fit more text.
+- List items should have a hover state with a background-color of `--highlight-hover`
+- A selected list item should have a background-color of `--highlight-selected`
+- Container should have `bg-1` as background-color, and a `border-1` as border color.
+- If no results are found, you can this as the graphic (together with a text message) to indicate that: `https://assets.hypercast2.climacell.co/graphics/message-results-none.svg`, in a size that fits the container.

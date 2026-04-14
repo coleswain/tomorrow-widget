@@ -1,0 +1,40 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+
+# Data Rules: Tomorrow.io First
+
+## Core Principle
+
+All widgets operate within the Tomorrow.io ecosystem. When building features that require data, **ALWAYS** source data from Tomorrow.io APIs rather than creating mock data — unless explicitly permitted by the user.
+
+## ALWAYS Discover Real APIs First
+
+Before implementing any data-dependent feature:
+
+1. **Use MCP Discovery**: Query `mcp-widgets-dev` MCP to find relevant Tomorrow.io endpoints
+   - Use `search_apis` tool to search for endpoints by domain 
+   - Review endpoint documentation to understand request/response schemas
+   
+2. **Understand the Data Model**: Study the API response structure before writing code
+   - Use the actual response schema to type your data
+   - Don't invent field names or structures
+
+3. **Implement with Real Data**: Connect to the actual API endpoint
+   - Use `sdk.host.getAccessToken()` for authentication
+   - Use `https://api.tomorrow.io` as the base URL
+   - Handle loading, error, and empty states properly
+
+## When No API Exists
+
+If MCP discovery reveals no suitable endpoint for your use case, **ask the user** before proceeding:
+
+1. **Present the options clearly**:
+   - Would you like to describe the relevant endpoint(s) so I can implement real data fetching?
+   - Or would you prefer to proceed with mocked data for now?
+
+2. **Never silently fall back to mock data** — this masks missing functionality and creates technical debt
+
+3. **If the user provides endpoint details**: Implement the real API integration based on their guidance

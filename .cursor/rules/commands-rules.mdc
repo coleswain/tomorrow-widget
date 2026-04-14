@@ -1,0 +1,40 @@
+---
+description: Command execution guidelines
+alwaysApply: true
+---
+
+# Command Execution Rules
+
+## Widget Setup
+
+- When asked to "initialize", "init", "set up", or "create" a widget:
+  1. First, check if `node_modules/@climacell/widgets-deploy` exists
+  2. If it does NOT exist, run `npm install` first to install dependencies
+  3. After npm install completes, follow the workflow defined in `node_modules/@climacell/widgets-deploy/rules/widget-init.mdc`
+  4. If widget-init.mdc is not found even after npm install, fall back to README.md setup instructions
+
+## Deployment
+
+- When asked to "deploy" follow the guidelines in `node_modules/@climacell/widgets-deploy/rules/widget-deploy.mdc`.
+
+---
+
+# General Command Execution Rules
+
+## NEVER Use `cd` Commands
+
+- **NEVER** use `cd` to change directories before running commands
+- The workspace root is always the current directory
+- Run all commands directly without `cd`
+
+## Prefer Tools Over Shell Commands
+
+- Use `read_file` instead of `cat`, `head`, `tail`
+- Use `list_dir` instead of `ls`
+- Use `delete_file` instead of `rm`
+- Use `write` instead of `echo` redirection
+- Use `search_replace` instead of `sed`, `awk`
+- Use `grep` tool instead of `grep -r` command
+- Use `glob_file_search` instead of `find`
+- **ALWAYS** use file tools for file operations
+- Shell commands should only be used for actual system operations (npm, git, etc.)
